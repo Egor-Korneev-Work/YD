@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Список сотрудников{% endblock %}
+
+{% block content %}
+<h2>Список сотрудников</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Код сотрудника</th>
+            <th>Имя сотрудника</th>
+            <th>Должность</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for employee in employees %}
+        <tr>
+            <td>{{ employee.0 }}</td>
+            <td>{{ employee.1 }}</td>
+            <td>{{ employee.2 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

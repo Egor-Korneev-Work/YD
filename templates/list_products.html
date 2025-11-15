@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Список товаров{% endblock %}
+
+{% block content %}
+<h2>Список товаров</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Код товара</th>
+            <th>Название</th>
+            <th>Цена</th>
+            <th>Страна производства</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.0 }}</td>
+            <td>{{ product.1 }}</td>
+            <td>{{ product.2 }}</td>
+            <td>{{ product.3 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

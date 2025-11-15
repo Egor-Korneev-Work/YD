@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Список клиентов{% endblock %}
+
+{% block content %}
+<h2>Список клиентов</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Код клиента</th>
+            <th>Имя клиента</th>
+            <th>Телефон</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for client in clients %}
+        <tr>
+            <td>{{ client.0 }}</td>
+            <td>{{ client.1 }}</td>
+            <td>{{ client.2 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

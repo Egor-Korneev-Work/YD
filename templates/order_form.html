@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Оформить заказ{% endblock %}
+
+{% block content %}
+<h2>Оформить заказ</h2>
+
+<form id="orderForm" action="/create_order/" method="POST">
+    {% csrf_token %}
+
+    <label>Имя клиента:</label>
+    <input type="text" name="client_name" required>
+
+    <label>Телефон:</label>
+    <input type="text" name="phone_number" required>
+
+    <label>Имя сотрудника:</label>
+    <input type="text" name="employee_name" required>
+
+    <label>Должность:</label>
+    <input type="text" name="position">
+
+    <label>Название товара:</label>
+    <input type="text" name="product_name" required>
+
+    <label>Цена товара:</label>
+    <input type="number" name="product_price" step="0.01">
+
+    <label>Страна производства:</label>
+    <input type="text" name="country_of_origin">
+
+    <label>Дата покупки:</label>
+    <input type="date" name="purchase_date" required>
+
+    <button type="submit">Оформить заказ</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(e.target);
+
+        const response = await fetch('/create_order/', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+        document.getElementById('result').innerHTML = `<pre>${JSON.stringify(result, null, 2)}</pre>`;
+    });
+</script>
+{% endblock %}
